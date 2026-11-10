@@ -10,7 +10,7 @@ PUBLISHED = (
     "bazaar-compute-node~=0.3.0rc14",
     "bazaar-contrib-agent~=0.3.0rc14",
     "bazaar-contrib-collaboration~=0.3.0rc14",
-    "bazaar-contrib-messages-node~=0.3.0rc14",
+    "bazaar-contrib-messages~=0.3.0rc26",
     "bazaar-contrib-reminder~=0.3.0rc14",
     "pytest",
     "pytest-asyncio",

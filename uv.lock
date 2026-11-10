@@ -202,7 +202,7 @@ dev = [
     { name = "bazaar-compute-node" },
     { name = "bazaar-contrib-agent" },
     { name = "bazaar-contrib-collaboration" },
-    { name = "bazaar-contrib-messages-node" },
+    { name = "bazaar-contrib-messages" },
     { name = "bazaar-contrib-reminder" },
     { name = "bazaar-contrib-sqlite" },
     { name = "blockbuster" },
@@ -227,7 +227,7 @@ dev = [
     { name = "bazaar-compute-node", specifier = "~=0.3.0rc14" },
     { name = "bazaar-contrib-agent", specifier = "~=0.3.0rc14" },
     { name = "bazaar-contrib-collaboration", specifier = "~=0.3.0rc14" },
-    { name = "bazaar-contrib-messages-node", specifier = "~=0.3.0rc14" },
+    { name = "bazaar-contrib-messages", specifier = "~=0.3.0rc26" },
     { name = "bazaar-contrib-reminder", specifier = "~=0.3.0rc14" },
     { name = "bazaar-contrib-sqlite", specifier = "~=0.3.0rc10" },
     { name = "blockbuster", specifier = ">=1.5.29,<1.6" },
@@ -259,27 +259,12 @@ wheels = [
 
 [[package]]
 name = "bazaar-contrib-messages"
-version = "0.3.0rc17"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "bazaar-contrib-channel" },
-    { name = "bazaar-contrib-storage" },
-    { name = "bazaar-core" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/e7/64/1569bbb882dc3ee2ccd6d0559cb9ffd10d58f72ea87642765ca1984c5b71/bazaar_contrib_messages-0.3.0rc17.tar.gz", hash = "sha256:5229574ff9d9ac1b34c9a28a3166395bb80d2c8ef6c1d9c4a074ef76f7d72606", size = 15238, upload-time = "2026-11-04T03:25:24.492Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/ca/59/beb8a88b8ef46ae06c6037678b91fe628f6a03b8e8a575d21091c1eec534/bazaar_contrib_messages-0.3.0rc17-py3-none-any.whl", hash = "sha256:aa7c9d473415e62f5017782876722e927cde502b56fd5237b14443ab31140d93", size = 20261, upload-time = "2026-11-04T03:25:23.389Z" },
-]
-
-[[package]]
-name = "bazaar-contrib-messages-node"
-version = "0.3.0rc17"
+version = "0.3.0rc26"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "bazaar-contrib-audit" },
     { name = "bazaar-contrib-channel" },
     { name = "bazaar-contrib-legacy-node-migrations" },
-    { name = "bazaar-contrib-messages" },
     { name = "bazaar-contrib-schema" },
     { name = "bazaar-contrib-sidecar" },
     { name = "bazaar-contrib-storage" },
@@ -288,9 +273,9 @@ dependencies = [
     { name = "jinja2" },
     { name = "pydantic" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ce/54/f26090580e5b29b4184dee230bee4d6662cc0c824983240a92b5d43aeca8/bazaar_contrib_messages_node-0.3.0rc17.tar.gz", hash = "sha256:5268501d96ab78cf3b272f3466c3a3f7f9e4b1af94a2bab167d1572f660164eb", size = 54422, upload-time = "2026-11-04T03:25:33.302Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/8f/05/1a800f1bc96afb81e9e17443bcef3476b6e94e2d253d0d62a7f9624bd25f/bazaar_contrib_messages-0.3.0rc26.tar.gz", hash = "sha256:a53ccf44d364c06301611555b61a613a31998dcf779a8d1896cfb0d5a3936945", size = 64746, upload-time = "2026-11-10T09:29:04.324Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/de/66/e34c38b6478bd74b7851edebdde7344daed605f2a3517a6e6c0509a41ca9/bazaar_contrib_messages_node-0.3.0rc17-py3-none-any.whl", hash = "sha256:c90d17b2b2afa6b6d5d2fc7339868006f2afed0d421827c96b8aae98168ceb2d", size = 64331, upload-time = "2026-11-04T03:25:32.301Z" },
+    { url = "https://files.pythonhosted.org/packages/2d/08/7f206df95594b4ee31bd62ac06a8017c167ac781531fc54908c9219805ca/bazaar_contrib_messages-0.3.0rc26-py3-none-any.whl", hash = "sha256:b21a2f62819e0917e930062677593a3b3d42b9fbbe2f398e989c12549f11ef7b", size = 78953, upload-time = "2026-11-10T09:29:03.144Z" },
 ]
 
 [[package]]

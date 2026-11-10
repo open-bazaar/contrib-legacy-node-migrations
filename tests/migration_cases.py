@@ -13,12 +13,19 @@ from bazaar_contrib_storage import Select
 
 from bazaar_contrib_legacy_node_migrations import LEGACY_NODE_MIGRATIONS
 
+PACKAGES = {
+    "agent": "bazaar-contrib-agent",
+    "collaboration": "bazaar-contrib-collaboration",
+    "messages-node": "bazaar-contrib-messages",
+    "reminder": "bazaar-contrib-reminder",
+}
+
 
 @pytest.fixture
 def modules():
     from bazaar_contrib_agent.schema import MODULE as agent
     from bazaar_contrib_collaboration.schema import MODULE as collaboration
-    from bazaar_contrib_messages_node.schema import MODULE as messages
+    from bazaar_contrib_messages.node.schema import MODULE as messages
     from bazaar_contrib_reminder.schema import MODULE as reminder
 
     return {
@@ -190,10 +197,10 @@ async def test_new_database_uses_current_baseline_and_retains_new_data(
             assert rows
             history = await database.select(Select(table="contrib_schema_migrations"))
             assert {row["package"] for row in history} == {
-                f"bazaar-contrib-{name}" for name in modules
+                PACKAGES[name] for name in modules
             }
             assert {(row["package"], row["version"]) for row in history} == {
-                (f"bazaar-contrib-{name}", version)
+                (PACKAGES[name], version)
                 for name, module in modules.items()
                 for version in range(1, module.version + 1)
             }
@@ -329,7 +336,7 @@ async def test_registered_03_database_accepts_owned_reminder_versions_and_restar
                 )
                 owners = await database.select(Select(table="contrib_schema_tables"))
                 assert {row["name"]: row["package"] for row in owners} == {
-                    table: f"bazaar-contrib-{name}"
+                    table: PACKAGES[name]
                     for name, module in modules.items()
                     for table in module.tables
                 }
@@ -470,7 +477,7 @@ async def test_business_lifespans_resume_registered_nodes_and_preserve_rows(
             assert await database.select(Select(table="reminders"))
             owners = await database.select(Select(table="contrib_schema_tables"))
             assert {row["name"]: row["package"] for row in owners} == {
-                table: f"bazaar-contrib-{name}"
+                table: PACKAGES[name]
                 for name, module in modules.items()
                 for table in module.tables
             }
